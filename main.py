@@ -1,15 +1,20 @@
+"""Write the keys' one-sentence excuse to /output/entry.txt."""
+
 import os
 
 SENTENCE = (
-    "Sorry, after you called us 'the spare set' in front of the mailbox key "
-    "on Tuesday, we took the latch clicking as our promotion to indoor keys."
+    "I only stayed inside because you keep calling the fob 'the real key' "
+    "and I needed one evening where you stood on the porch begging me by name."
 )
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+def main() -> None:
+    output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    directory = os.path.dirname(output_path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as handle:
+        handle.write(SENTENCE)
 
 
 if __name__ == "__main__":
